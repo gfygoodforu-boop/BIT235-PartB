@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Delete category')}"></head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="wrap compact">
+    <a class="back" th:href="@{/admin/categories}">← Manage categories</a>
+    <div class="paper">
+        <p class="eyebrow">Admin console</p>
+        <h1>Delete category?</h1>
+        <div class="summary">
+            <h2 th:text="${category.name}"></h2>
+            <p th:text="|${category.articleCount} ${category.articleCount == 1 ? 'article' : 'articles'}|"></p>
+        </div>
+        <p th:replace="~{fragments :: warning}"></p>
+        <p th:if="${category.articleCount > 0 and error == null}" class="alert">
+            Move or delete the articles in this category first.
+            <a th:href="@{/categories/{id}(id=${category.id})}">View articles</a>
+        </p>
+        <p th:if="${category.articleCount == 0}">This will permanently delete the category. You cannot undo this action.</p>
+        <form class="actions" method="post" th:action="@{/admin/categories/{id}/delete(id=${category.id})}">
+            <input th:replace="~{fragments :: token}">
+            <a class="button outline" th:href="@{/admin/categories}">Cancel</a>
+            <button class="danger" th:disabled="${category.articleCount > 0}">Delete category</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

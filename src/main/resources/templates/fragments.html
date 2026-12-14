@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${pageTitle} · Codeleaf Wiki|">Codeleaf Wiki</title>
+    <link rel="icon" th:href="@{/images/logo.svg}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/forms.js}" defer></script>
+</head>
+<body>
+<input th:fragment="token" type="hidden" name="_csrf" th:value="${session.csrfToken}">
+
+<header th:fragment="header(active)">
+    <div class="wrap bar">
+        <a class="brand" th:href="@{/}">
+            <img th:src="@{/images/logo.svg}" alt="" width="39" height="39">Codeleaf
+        </a>
+        <nav aria-label="Main">
+            <a th:href="@{/}" th:attr="aria-current=${active == 'home' ? 'page' : null}">Home</a>
+            <a th:href="@{/articles}" th:attr="aria-current=${active == 'articles' ? 'page' : null}">Articles</a>
+            <a th:href="@{/categories}" th:attr="aria-current=${active == 'categories' ? 'page' : null}">Categories</a>
+            <a th:href="@{/admin}" th:attr="aria-current=${active == 'admin' ? 'page' : null}">Admin</a>
+        </nav>
+        <a class="button small" th:if="${session.loggedInUser == null}" th:href="@{/login}">Log in</a>
+        <form class="account" th:if="${session.loggedInUser != null}" th:action="@{/logout}" method="post">
+            <input th:replace="~{fragments :: token}">
+            <span th:text="|Admin · ${session.loggedInUser}|"></span>
+            <button class="outline small">Log out</button>
+        </form>
+    </div>
+</header>
+
+<form th:fragment="search(term)" class="search" th:action="@{/articles}" method="get" role="search">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+    </svg>
+    <input type="search" name="q" th:value="${term}" maxlength="120" aria-label="Search articles" placeholder="Search articles">
+    <button>Search</button>
+</form>
+
+<a th:fragment="tag(c)" class="tag" th:attr="data-colour=${c.id % 4}"
+   th:href="@{/categories/{id}(id=${c.id})}" th:text="${c.name}"></a>
+
+<section th:fragment="cards" class="cards" aria-label="Articles">
+    <article class="card" th:each="a : ${articles}">
+        <div class="line">
+            <a th:replace="~{fragments :: tag(${a.category})}"></a>
+            <time th:datetime="${a.updatedAt}" th:text="${a.dateLabel()}"></time>
+        </div>
+        <h3><a th:href="@{/articles/{id}(id=${a.id})}" th:text="${a.title}"></a></h3>
+        <p th:text="${a.preview()}"></p>
+        <a class="more" th:href="@{/articles/{id}(id=${a.id})}" th:attr="aria-label=|Read more about ${a.title}|">Read more <span aria-hidden="true">→</span></a>
+    </article>
+    <p class="empty" th:if="${articles.isEmpty()}">No articles to show here yet.</p>
+</section>
+
+<nav th:fragment="manage(section)" class="tabs" aria-label="Admin console">
+    <a th:href="@{/admin/articles}" th:attr="aria-current=${section == 'articles' ? 'page' : null}">Articles</a>
+    <a th:href="@{/admin/categories}" th:attr="aria-current=${section == 'categories' ? 'page' : null}">Categories</a>
+</nav>
+<p th:fragment="warning" class="alert" role="alert" th:if="${error != null}" th:text="${error}"></p>
+<footer th:fragment="footer">
+    <div class="wrap line"><span>Codeleaf Wiki</span><span>Web master · Hao Hu</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Manage categories')}"></head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="wrap">
+    <nav th:replace="~{fragments :: manage('categories')}"></nav>
+    <div class="line heading">
+        <div>
+            <p class="eyebrow">Admin console</p>
+            <h1>Manage categories</h1>
+        </div>
+        <a class="button" th:href="@{/admin/categories/new}">+ New category</a>
+    </div>
+    <p class="success" role="status" th:if="${message != null}" th:text="${message}"></p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Category</th><th>Articles</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${categories}">
+                    <th scope="row"><a th:href="@{/categories/{id}(id=${item.id})}" th:text="${item.name}"></a></th>
+                    <td th:text="${item.articleCount}"></td>
+                    <td>
+                        <a th:href="@{/admin/categories/{id}/edit(id=${item.id})}">Edit</a>
+                        <a class="remove" th:href="@{/admin/categories/{id}/delete(id=${item.id})}">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="empty" th:if="${categories.isEmpty()}">No categories yet.</p>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

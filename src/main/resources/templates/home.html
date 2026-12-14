@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments :: header('home')}"></header>
+<main class="wrap">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">Codeleaf Wiki</p>
+            <h1>Programming notes</h1>
+            <p>Short, practical guides to Java, the web, databases and testing.</p>
+            <form th:replace="~{fragments :: search('')}"></form>
+        </div>
+        <img th:src="@{/images/desk.svg}" alt="" width="420" height="250">
+    </section>
+    <div class="line heading">
+        <h2>Recent articles</h2>
+        <a class="more" th:href="@{/articles}">All articles →</a>
+    </div>
+    <section th:replace="~{fragments :: cards}"></section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

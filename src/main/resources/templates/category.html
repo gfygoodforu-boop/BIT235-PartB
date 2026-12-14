@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${category.name})}"></head>
+<body>
+<header th:replace="~{fragments :: header('categories')}"></header>
+<main class="wrap">
+    <a class="back" th:href="@{/categories}">← All categories</a>
+    <div class="heading">
+        <p class="eyebrow">Category</p>
+        <h1 th:text="${category.name}"></h1>
+        <p th:text="|${articles.size()} ${articles.size() == 1 ? 'article' : 'articles'} in this category|"></p>
+    </div>
+    <section th:replace="~{fragments :: cards}"></section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

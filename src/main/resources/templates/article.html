@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${article.title})}"></head>
+<body>
+<header th:replace="~{fragments :: header('articles')}"></header>
+<main class="wrap narrow">
+    <div class="line heading">
+        <a th:href="@{/articles}">← All articles</a>
+        <a th:if="${session.loggedInUser != null}" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit article</a>
+    </div>
+    <article class="paper reading">
+        <a th:replace="~{fragments :: tag(${article.category})}"></a>
+        <h1 th:text="${article.title}"></h1>
+        <p class="meta" th:text="|Updated ${article.dateLabel()} · ${article.readingMinutes()} min read|"></p>
+        <!-- th:text escapes user content. CSS preserves paragraph breaks. -->
+        <div class="body-text" th:text="${article.content}"></div>
+        <a class="more" th:href="@{/categories/{id}(id=${article.category.id})}"
+           th:text="|More in ${article.category.name} →|"></a>
+    </article>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

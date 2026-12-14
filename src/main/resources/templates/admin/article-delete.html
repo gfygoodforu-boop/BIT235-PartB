@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Delete article')}"></head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="wrap compact">
+    <a class="back" th:href="@{/admin/articles}">← Manage articles</a>
+    <div class="paper">
+        <p class="eyebrow">Admin console</p>
+        <h1>Delete article?</h1>
+        <div class="summary">
+            <a th:replace="~{fragments :: tag(${article.category})}"></a>
+            <h2 th:text="${article.title}"></h2>
+            <p th:text="${article.preview()}"></p>
+        </div>
+        <p th:replace="~{fragments :: warning}"></p>
+        <p>This will permanently delete the article. You cannot undo this action.</p>
+        <form class="actions" method="post" th:action="@{/admin/articles/{id}/delete(id=${article.id})}">
+            <input th:replace="~{fragments :: token}">
+            <a class="button outline" th:href="@{/admin/articles}">Cancel</a>
+            <button class="danger">Delete article</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

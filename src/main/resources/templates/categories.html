@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Categories')}"></head>
+<body>
+<header th:replace="~{fragments :: header('categories')}"></header>
+<main class="wrap">
+    <div class="heading">
+        <p class="eyebrow">Library</p>
+        <h1>Categories</h1>
+        <p>Choose a category to browse its articles.</p>
+    </div>
+    <div class="category-grid">
+        <a th:each="c : ${categories}" class="card category" th:href="@{/categories/{id}(id=${c.id})}">
+            <span class="folder" th:attr="data-colour=${c.id % 4}">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 10h20"/>
+                </svg>
+            </span>
+            <span><strong th:text="${c.name}"></strong>
+                <small th:text="|${c.articleCount} ${c.articleCount == 1 ? 'article' : 'articles'}|"></small>
+            </span>
+            <span aria-hidden="true">→</span>
+        </a>
+        <p th:if="${categories.isEmpty()}">No categories yet.</p>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

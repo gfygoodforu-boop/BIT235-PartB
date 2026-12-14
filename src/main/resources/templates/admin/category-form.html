@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Category editor')}"></head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="wrap compact">
+    <a class="back" th:href="@{/admin/categories}">← Manage categories</a>
+    <form class="paper fields" method="post" data-confirm="Save this category?"
+          th:action="${id == null} ? @{/admin/categories/new} : @{/admin/categories/{id}/edit(id=${id})}">
+        <input th:replace="~{fragments :: token}">
+        <p class="eyebrow">Admin console</p>
+        <h1 th:text="${id == null ? 'New category' : 'Edit category'}"></h1>
+        <p th:replace="~{fragments :: warning}"></p>
+        <label for="name">Category name</label>
+        <input id="name" name="name" th:value="${name}" required maxlength="50" data-nonblank>
+        <small>Use a unique name of up to 50 characters.</small>
+        <div class="actions">
+            <a class="button outline" th:href="@{/admin/categories}">Cancel</a>
+            <button>Save category</button>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

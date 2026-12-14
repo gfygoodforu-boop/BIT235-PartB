@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Request error')}"></head>
+<body>
+<header th:replace="~{fragments :: header('')}"></header>
+<main class="wrap compact">
+    <div class="paper">
+        <p class="eyebrow" th:text="|Error ${status}|"></p>
+        <h1 th:text="${status == 404 ? 'Page not found' : 'Request unsuccessful'}"></h1>
+        <p th:if="${status == 403}">The form has expired. Reopen the page and try again.</p>
+        <p th:unless="${status == 403}">Check the address or return to the wiki.</p>
+        <a class="more" th:href="@{/}">Back to home →</a>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Articles')}"></head>
+<body>
+<header th:replace="~{fragments :: header('articles')}"></header>
+<main class="wrap">
+    <div class="line heading">
+        <div>
+            <p class="eyebrow">Library</p>
+            <h1 th:text="${q.isEmpty() ? 'All articles' : 'Search results'}"></h1>
+        </div>
+        <form th:replace="~{fragments :: search(${q})}"></form>
+    </div>
+    <p th:if="${!q.isEmpty()}" class="results">
+        <span th:text="|${articles.size()} results for “${q}”|"></span>
+        <a th:href="@{/articles}">Clear search</a>
+    </p>
+    <section th:replace="~{fragments :: cards}"></section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

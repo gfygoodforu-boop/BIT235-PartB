@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Manage articles')}"></head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="wrap">
+    <nav th:replace="~{fragments :: manage('articles')}"></nav>
+    <div class="line heading">
+        <div>
+            <p class="eyebrow">Admin console</p>
+            <h1>Manage articles</h1>
+        </div>
+        <a class="button" th:href="@{/admin/articles/new}">+ New article</a>
+    </div>
+    <p class="success" role="status" th:if="${message != null}" th:text="${message}"></p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Article</th><th>Category</th><th>Updated</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${articles}">
+                    <th scope="row"><a th:href="@{/articles/{id}(id=${item.id})}" th:text="${item.title}"></a></th>
+                    <td><a th:replace="~{fragments :: tag(${item.category})}"></a></td>
+                    <td th:text="${item.dateLabel()}"></td>
+                    <td>
+                        <a th:href="@{/admin/articles/{id}/edit(id=${item.id})}">Edit</a>
+                        <a class="remove" th:href="@{/admin/articles/{id}/delete(id=${item.id})}">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="empty" th:if="${articles.isEmpty()}">No articles yet.</p>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
