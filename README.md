@@ -1,32 +1,37 @@
 # Codeleaf Wiki
 
-BIT235 Assessment 2, Part B. A Spring Boot MVC wiki built on the Part A login project. Visitors can search and read articles. Administrators can create, edit and delete articles and categories.
+A Java 21 Spring Boot MVC wiki for BIT235 Assessment 2, Part B. It extends the Part A sign-in project with registration, role-based navigation, searchable articles, categories and an administration console.
 
-## Run locally
+## Run the project
 
-Use JDK 21. Open a terminal in the folder containing `pom.xml`. The Maven wrapper downloads Maven and the required dependencies on the first run.
+Open the folder containing `pom.xml` in VS Code. Use JDK 21 and the included Maven wrapper. The first run needs internet access to download Maven and its dependencies.
 
-| Task | Windows PowerShell | macOS / Linux |
+| Task | Windows PowerShell | macOS or Linux |
 | --- | --- | --- |
 | Run tests | `.\mvnw.cmd test` | `./mvnw test` |
 | Start the wiki | `.\mvnw.cmd spring-boot:run` | `./mvnw spring-boot:run` |
 
-If the wrapper lost its executable bit during extraction, run `chmod +x mvnw` on macOS or Linux.
+If the wrapper loses its executable bit during extraction, run `chmod +x mvnw` on macOS or Linux. Open [Codeleaf](http://localhost:8080/) and choose **Sign in**. Stop the application with Ctrl+C.
 
-Open [the home page](http://localhost:8080/). Click **Admin**. For marking, use username `1` and password `1`. This account is for local coursework only. Stop the server with Ctrl+C.
+| Local sample account | Username | Password |
+| --- | --- | --- |
+| User | `reader` | `Read2026` |
+| Administrator for marking | `1` | `1` |
 
-## Try the workflow
+The sample credentials are for a local demonstration only. The in-memory H2 database loads the accounts, four categories and eight articles from `schema.sql` and `data.sql` at startup. Edits survive sign-out but reset when the application restarts.
 
-1. Open an article from **Home** and follow its category link. Search for `foreign keys` under **Articles**.
-2. Log in and choose **Admin → Categories → New category**. Create a category.
-3. Choose **Admin → Articles → New article** and save an article in that category. Check the result in a second, signed-out browser.
-4. Edit the title and change the category. Delete the empty category. A category with articles cannot be deleted.
-5. Open the article deletion page and cancel once. Then confirm deletion. Log out and revisit [the admin console](http://localhost:8080/admin) to check the login redirect.
+## Walk through the pages
 
-## Design
+1. Choose **Register**. Enter a unique username and confirm the password. Sign in to see the personalised home page. Registration creates a regular user.
+2. Follow **Browse all articles**, search for `foreign keys`, then filter by **Databases**. Use **Clear search** to stay in that category. Each article links back to its category.
+3. Sign out. Sign in as an administrator and open **Admin**. Create an article, edit it, then open **Delete articles**. Cancel once and confirm on the second attempt.
+4. Create a category, find it under **Categories**, then rename it in the console. Move its articles elsewhere before deleting it.
+5. Use **Users → Add Admin** to create a temporary administrator. Sign in with that account in a separate private window. Delete the temporary account from the original window. The next admin request in the private window returns to the sign-in page.
 
-- The controllers handle HTTP requests and pass model attributes to Thymeleaf. Shared fragments supply navigation, form tokens and the footer.
-- Services validate input and enforce content rules. Repositories use Spring JDBC with bound parameters. Each article references one category through a foreign key.
-- The embedded H2 database starts with four categories and eight articles. Spring loads `schema.sql` and `data.sql` at startup. Edits persist across requests and logouts and reset on restart. No external database setup is required.
-- The admin table holds BCrypt hashes. The login controller changes the session ID after authentication. An interceptor protects the admin area, and each POST requires a token from the current session.
-- The JUnit tests exercise authentication, service rules and MVC requests against the embedded database.
+## Project structure
+
+- Controllers map URLs to Thymeleaf views. Shared fragments provide navigation, account fields, article previews and the footer.
+- Services check form input and content rules. Repositories use JDBC parameters. Each article references a single category.
+- A shared account ID and unique username identify each user. The admin and user tables store BCrypt password hashes. The browser session holds the ID, username and role. The interceptor checks the ID against the database and restricts admin routes to administrators.
+- POST forms include a session token. Saving content requires confirmation. Delete links open a review page before a POST removes a record.
+- The JUnit tests exercise login, registration, session revocation, permissions, article and category changes, and invalid input.

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Add Admin')}"></head>
+<body>
+<header th:replace="~{fragments :: header('add')}"></header>
+<main class="wrap center">
+    <div class="sign-in">
+        <div class="illustration"><img th:src="@{/images/desk.svg}" width="420" height="250" alt=""></div>
+        <form class="paper fields" th:action="@{/admin/register}" method="post"
+              data-confirm="Give this account administrator access?">
+            <p class="eyebrow">Admin console</p>
+            <h1>Register an admin</h1>
+            <th:block th:replace="~{fragments :: credentials}"></th:block>
+            <button>Create admin account</button>
+            <p class="switch"><a th:href="@{/admin/users}">Back to accounts</a></p>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

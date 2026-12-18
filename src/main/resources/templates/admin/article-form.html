@@ -9,11 +9,13 @@
           th:action="${id == null} ? @{/admin/articles/new} : @{/admin/articles/{id}/edit(id=${id})}">
         <input th:replace="~{fragments :: token}">
         <p class="eyebrow">Admin console</p>
-        <h1 th:text="${id == null ? 'New article' : 'Edit article'}"></h1>
+        <h1 th:text="${id == null ? 'Create article' : 'Edit article'}"></h1>
         <p th:replace="~{fragments :: warning}"></p>
         <label for="title">Title</label>
         <input id="title" name="title" th:value="${title}" required maxlength="120" data-nonblank>
-        <label for="categoryId">Category</label>
+        <div class="line"><label for="categoryId">Category</label>
+            <a th:unless="${categories.isEmpty()}" th:href="@{/admin/categories/new}">+ New category</a>
+        </div>
         <select id="categoryId" name="categoryId" required>
             <option value="">Choose a category</option>
             <option th:each="c : ${categories}" th:value="${c.id}" th:selected="${c.id == categoryId}" th:text="${c.name}"></option>
@@ -22,7 +24,7 @@
             <a th:href="@{/admin/categories/new}">Create a category first</a>.
         </p>
         <label for="content">Content</label>
-        <textarea id="content" name="content" rows="7" required maxlength="10000" data-nonblank th:text="${content}"></textarea>
+        <textarea id="content" name="content" rows="5" required maxlength="10000" data-nonblank th:text="${content}"></textarea>
         <div class="actions">
             <a class="button outline" th:href="@{/admin/articles}">Cancel</a>
             <button th:disabled="${categories.isEmpty()}">Save article</button>

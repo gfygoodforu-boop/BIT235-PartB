@@ -17,25 +17,32 @@
             <img th:src="@{/images/logo.svg}" alt="" width="39" height="39">Codeleaf
         </a>
         <nav aria-label="Main">
-            <a th:href="@{/}" th:attr="aria-current=${active == 'home' ? 'page' : null}">Home</a>
+            <a th:href="@{/home}" th:attr="aria-current=${active == 'home' ? 'page' : null}">Home</a>
             <a th:href="@{/articles}" th:attr="aria-current=${active == 'articles' ? 'page' : null}">Articles</a>
             <a th:href="@{/categories}" th:attr="aria-current=${active == 'categories' ? 'page' : null}">Categories</a>
-            <a th:href="@{/admin}" th:attr="aria-current=${active == 'admin' ? 'page' : null}">Admin</a>
+            <th:block th:if="${session.account != null and session.account.admin}">
+                <a th:href="@{/admin}" th:attr="aria-current=${active == 'admin' ? 'page' : null}">Admin</a>
+                <a th:href="@{/admin/users}" th:attr="aria-current=${active == 'users' ? 'page' : null}">Users</a>
+                <a th:href="@{/admin/register}" th:attr="aria-current=${active == 'add' ? 'page' : null}">Add Admin</a>
+            </th:block>
         </nav>
-        <a class="button small" th:if="${session.loggedInUser == null}" th:href="@{/login}">Log in</a>
-        <form class="account" th:if="${session.loggedInUser != null}" th:action="@{/logout}" method="post">
+        <div class="account" th:if="${session.account == null}">
+            <a th:href="@{/register}">Register</a>
+            <a class="button small" th:href="@{/login}">Sign in</a>
+        </div>
+        <form class="account" th:if="${session.account != null}" th:action="@{/logout}" method="post">
             <input th:replace="~{fragments :: token}">
-            <span th:text="|Admin · ${session.loggedInUser}|"></span>
+            <span th:text="${(session.account.admin ? 'Admin' : 'User') + ' · ' + session.account.username}"></span>
             <button class="outline small">Log out</button>
         </form>
     </div>
 </header>
 
-<form th:fragment="search(term)" class="search" th:action="@{/articles}" method="get" role="search">
+<form th:fragment="search(term)" class="search" th:action="${category == null} ? @{/articles} : @{/categories/{id}(id=${category.id})}" method="get" role="search">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
     </svg>
-    <input type="search" name="q" th:value="${term}" maxlength="120" aria-label="Search articles" placeholder="Search articles">
+    <input type="search" name="q" th:value="${term}" maxlength="120" aria-label="Search articles" placeholder="Search title, content or category">
     <button>Search</button>
 </form>
 
@@ -52,13 +59,30 @@
         <p th:text="${a.preview()}"></p>
         <a class="more" th:href="@{/articles/{id}(id=${a.id})}" th:attr="aria-label=|Read more about ${a.title}|">Read more <span aria-hidden="true">→</span></a>
     </article>
-    <p class="empty" th:if="${articles.isEmpty()}">No articles to show here yet.</p>
+    <p class="empty" th:if="${articles.isEmpty()}"
+       th:text="${q != null and !q.isEmpty() ? 'No matching articles. Try a different search.' : 'No articles to show here yet.'}"></p>
 </section>
 
 <nav th:fragment="manage(section)" class="tabs" aria-label="Admin console">
     <a th:href="@{/admin/articles}" th:attr="aria-current=${section == 'articles' ? 'page' : null}">Articles</a>
     <a th:href="@{/admin/categories}" th:attr="aria-current=${section == 'categories' ? 'page' : null}">Categories</a>
+    <a th:href="@{/admin/users}" th:attr="aria-current=${section == 'users' ? 'page' : null}">Manage accounts</a>
 </nav>
+
+<th:block th:fragment="credentials">
+    <input th:replace="~{fragments :: token}">
+    <p th:replace="~{fragments :: warning}"></p>
+    <label for="username">Username</label>
+    <input id="username" name="username" th:value="${username}" autocomplete="username"
+           required minlength="3" maxlength="30" pattern="[A-Za-z0-9_\-]{3,30}" aria-describedby="nameHint">
+    <small id="nameHint">Use 3–30 letters (A–Z), digits, underscores or hyphens.</small>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required minlength="6" maxlength="72"
+           autocomplete="new-password" aria-describedby="passwordHint">
+    <small id="passwordHint">Use at least 6 characters and up to 72 UTF-8 bytes.</small>
+    <label for="confirmPassword">Confirm password</label>
+    <input type="password" id="confirmPassword" name="confirmPassword" required maxlength="72" autocomplete="new-password">
+</th:block>
 <p th:fragment="warning" class="alert" role="alert" th:if="${error != null}" th:text="${error}"></p>
 <footer th:fragment="footer">
     <div class="wrap line"><span>Codeleaf Wiki</span><span>Web master · Hao Hu</span></div>

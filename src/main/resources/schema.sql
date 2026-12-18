@@ -1,7 +1,23 @@
+-- Both roles reserve a name here. Reusing a deleted name always produces a new ID.
+CREATE TABLE wiki_account (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username VARCHAR_IGNORECASE(30) NOT NULL UNIQUE
+);
+
 CREATE TABLE admin (
-    username VARCHAR(50) PRIMARY KEY,
+    username VARCHAR_IGNORECASE(30) PRIMARY KEY REFERENCES wiki_account(username) ON DELETE CASCADE,
     password_hash CHAR(60) NOT NULL
 );
+
+CREATE TABLE wiki_user (
+    username VARCHAR_IGNORECASE(30) PRIMARY KEY REFERENCES wiki_account(username) ON DELETE CASCADE,
+    password_hash CHAR(60) NOT NULL
+);
+
+-- Session checks and account lists need only the ID, username and role.
+CREATE VIEW account_summary AS
+SELECT a.id, a.username, (d.username IS NOT NULL) AS is_admin
+FROM wiki_account a LEFT JOIN admin d ON a.username = d.username;
 
 CREATE TABLE category (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

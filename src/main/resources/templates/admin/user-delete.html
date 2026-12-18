@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Delete account')}"></head>
+<body>
+<header th:replace="~{fragments :: header('users')}"></header>
+<main class="wrap compact">
+    <a class="back" th:href="@{/admin/users}">← Back to accounts</a>
+    <div class="paper">
+        <p class="eyebrow">Admin console</p>
+        <h1>Confirm deletion</h1>
+        <p>Delete this account and revoke its access? This cannot be undone.</p>
+        <div class="summary">
+            <h2 th:text="${target.username}"></h2>
+            <p th:text="${target.admin ? 'Role: Admin' : 'Role: User'}"></p>
+        </div>
+        <p th:replace="~{fragments :: warning}"></p>
+        <form class="actions" method="post" th:action="@{/admin/users/{id}/delete(id=${target.id})}">
+            <input th:replace="~{fragments :: token}">
+            <a class="button outline" th:href="@{/admin/users}">Cancel</a>
+            <button class="danger" th:disabled="${target.id == session.account.id or target.username == '1'}">Delete account</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -7,14 +7,24 @@
     <div class="line heading">
         <div>
             <p class="eyebrow">Library</p>
-            <h1 th:text="${q.isEmpty() ? 'All articles' : 'Search results'}"></h1>
+            <h1>All articles</h1>
+            <p>Search by title, content or category.</p>
         </div>
         <form th:replace="~{fragments :: search(${q})}"></form>
     </div>
-    <p th:if="${!q.isEmpty()}" class="results">
-        <span th:text="|${articles.size()} results for “${q}”|"></span>
-        <a th:href="@{/articles}">Clear search</a>
-    </p>
+    <div th:fragment="filters">
+        <nav class="tabs filters" aria-label="Filter by category">
+            <a th:href="${q.isEmpty()} ? @{/articles} : @{/articles(q=${q})}"
+               th:attr="aria-current=${category == null ? 'page' : null}">All</a>
+            <a th:each="c : ${categories}" th:text="${c.name}"
+               th:href="${q.isEmpty()} ? @{/categories/{id}(id=${c.id})} : @{/categories/{id}(id=${c.id},q=${q})}"
+               th:attr="aria-current=${category != null and category.id == c.id ? 'page' : null}"></a>
+        </nav>
+        <p th:if="${!q.isEmpty()}" class="results" role="status">
+            <span th:text="|${articles.size()} ${articles.size() == 1 ? 'result' : 'results'} for “${q}”|"></span>
+            <a th:href="${category == null} ? @{/articles} : @{/categories/{id}(id=${category.id})}">Clear search</a>
+        </p>
+    </div>
     <section th:replace="~{fragments :: cards}"></section>
 </main>
 <footer th:replace="~{fragments :: footer}"></footer>

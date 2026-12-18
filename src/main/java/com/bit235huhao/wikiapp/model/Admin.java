@@ -1,5 +1,5 @@
 package com.bit235huhao.wikiapp.model;
 
-// Only the username is copied to the session after authentication.
-public record Admin(String username, String passwordHash) {
+// Credentials are used only during authentication, never sent to a template.
+public record Admin(long id, String username, String passwordHash) {
 }

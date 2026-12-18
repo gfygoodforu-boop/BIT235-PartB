@@ -1,7 +1,12 @@
--- BCrypt hashes for the marking account and the administrator from Part A.
+-- Reserve usernames across both roles before inserting their BCrypt hashes.
+INSERT INTO wiki_account (username) VALUES ('1'), ('huhao'), ('reader');
+
 INSERT INTO admin (username, password_hash) VALUES
 ('1', '$2a$11$Z.CE.q09GsD15V/vya/8WuqEnOJ8EkBLp4JlozzTVHxz54CzsQnlS'),
 ('huhao', '$2a$11$uUtsd1zp9q/UW.Ihvl0pc.y3p/Kv/Qj.pvZcbhf/t5J9keIU137Bu');
+
+INSERT INTO wiki_user (username, password_hash) VALUES
+('reader', '$2a$11$6SvvtY1xH2LQbddKwHz1DOUPRlQ.3utyneZ.rDDuk.d497yTyEriO');
 
 -- This in-memory wiki starts with four categories and two articles in each.
 INSERT INTO category (name) VALUES ('Java'), ('Web'), ('Databases'), ('Testing');

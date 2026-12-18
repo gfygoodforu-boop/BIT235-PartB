@@ -9,7 +9,7 @@
           th:action="${id == null} ? @{/admin/categories/new} : @{/admin/categories/{id}/edit(id=${id})}">
         <input th:replace="~{fragments :: token}">
         <p class="eyebrow">Admin console</p>
-        <h1 th:text="${id == null ? 'New category' : 'Edit category'}"></h1>
+        <h1 th:text="${id == null ? 'Create category' : 'Edit category'}"></h1>
         <p th:replace="~{fragments :: warning}"></p>
         <label for="name">Category name</label>
         <input id="name" name="name" th:value="${name}" required maxlength="50" data-nonblank>

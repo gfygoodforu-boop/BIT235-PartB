@@ -51,7 +51,11 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
 header { background: white; border-bottom: 1px solid var(--line); }
 .bar { min-height: 76px; }
 .brand { gap: 9px; font-size: 26px; color: var(--ink); font-weight: 750; }
-nav { gap: clamp(18px, 3vw, 40px); }
+nav { gap: clamp(14px, 2.1vw, 30px); flex-wrap: wrap; }
+.bar nav { justify-content: center; }
+.account { flex-shrink: 0; }
+.account span { max-width: 165px; }
+.account .small { white-space: nowrap; }
 nav a { color: var(--muted); padding: 8px 0; border-bottom: 3px solid transparent; }
 nav a[aria-current], nav a:hover { color: var(--green); border-color: var(--green); }
 nav a:hover, .brand:hover, .button:hover { text-decoration: none; }
@@ -107,7 +111,10 @@ small { display: block; margin-top: 5px; }
 .hero h1 { font-size: clamp(38px, 4.4vw, 56px); letter-spacing: -.05em; }
 .hero h1 + p { font-size: 17px; }
 .hero img { width: 39%; height: auto; }
-.hero .search { margin-top: 24px; width: min(460px,100%); }
+.hero .browse { margin-top: 23px; }
+.hero .welcome { font-size: clamp(34px, 3vw, 44px); }
+.hero > div { min-width: 0; }
+.hero img { flex-shrink: 0; }
 .search {
     width: min(430px, 100%);
     border-radius: 12px;
@@ -176,7 +183,11 @@ small { display: block; margin-top: 5px; }
 .illustration img { width: 93%; height: auto; }
 .sign-in .paper { border-radius: 0 18px 18px 0; }
 .sign-in button { width: 100%; margin-top: 26px; }
-.tabs { margin-bottom: 23px; border-bottom: 1px solid var(--line); }
+.switch { margin-top: 19px; font-size: 15px; text-align: center; }
+.sign-in .fields { padding: 30px 35px; }
+.sign-in label { margin-top: 14px; }
+.sign-in small { font-size: 13px; }
+.tabs { row-gap: 4px; margin-bottom: 23px; border-bottom: 1px solid var(--line); }
 .alert, .success { margin: 17px 0; border-radius: 8px; padding: 12px 16px; }
 .alert { color: #84222a; background: #fff0ec; }
 .success { color: var(--green); background: var(--tint); }
@@ -191,12 +202,27 @@ tbody th { width: 46%; }
 td:last-child, th:last-child { white-space: nowrap; text-align: right; }
 .remove { color: var(--red); margin-left: 20px; }
 .actions { margin-top: 25px; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+.heading .actions { margin-top: 0; max-width: 630px; gap: 9px; }
+.heading .actions .button { font-size: 15px; padding: 11px 15px; }
+.accounts { margin-top: 23px; }
+.accounts h2 { font-size: 22px; margin-bottom: 12px; }
+.accounts td:nth-child(2) { width: 25%; }
 .summary { padding: 22px; margin: 22px 0; background: #f6f8f5; border-radius: 10px; }
 .summary h2 { font-size: 22px; }
 .summary .tag { margin-bottom: 10px; }
 .paper > .more { display: inline-block; margin-top: 16px; }
 
-@media (max-width: 940px) {
+@media (min-width: 721px) and (max-height: 930px) {
+    main { padding-block: 25px 30px; }
+    .bar { min-height: 66px; }
+    th, td { padding-block: 10px; }
+    footer { padding-block: 15px; }
+    .paper.fields { padding-block: 26px; }
+    .fields label { margin-top: 12px; }
+    .hero { padding-block: 14px; }
+    .hero + .heading { margin-top: 25px; }
+}
+@media (max-width: 1040px) {
     .cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .hero { padding-block: 36px; }
     .hero img { width: 34%; }
@@ -206,7 +232,8 @@ td:last-child, th:last-child { white-space: nowrap; text-align: right; }
 @media (max-width: 720px) {
     .wrap { width: 92%; }
     .bar { flex-wrap: wrap; padding-top: 14px; gap: 8px; }
-    .bar nav { width: 100%; order: 3; gap: 4px; justify-content: space-between; font-size: 15px; }
+    .heading .actions { justify-content: flex-start; }
+    .bar nav { width: 100%; order: 3; gap: 0 12px; justify-content: space-between; font-size: 15px; }
     main { padding: 23px 0 35px; }
     .hero img, .illustration { display: none; }
     .hero { padding: 26px 20px; }
@@ -217,7 +244,10 @@ td:last-child, th:last-child { white-space: nowrap; text-align: right; }
     .card { padding: 20px; }
     .category { gap: 13px; }
     h2 { font-size: 24px; }
-    .sign-in .paper { border-radius: 16px; }
+    .sign-in .paper { border-radius: 16px; padding: 24px 20px; }
+    .account { gap: 10px; }
+    .small { padding: 8px 12px; }
+    .accounts td:nth-child(2) { width: 100%; }
     th, td { padding: 12px; }
     .body-text { font-size: 18px; }
     .table-wrap { overflow: hidden; }

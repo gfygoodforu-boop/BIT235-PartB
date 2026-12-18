@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Manage articles')}"></head>
+<head th:replace="~{fragments :: head(${deleteMode ? 'Delete articles' : 'Manage articles'})}"></head>
 <body>
 <header th:replace="~{fragments :: header('admin')}"></header>
 <main class="wrap">
@@ -8,9 +8,16 @@
     <div class="line heading">
         <div>
             <p class="eyebrow">Admin console</p>
-            <h1>Manage articles</h1>
+            <h1 th:text="${deleteMode ? 'Delete articles' : 'Manage articles'}"></h1>
+            <p th:if="${deleteMode}">Choose an article to review before confirming deletion.</p>
         </div>
-        <a class="button" th:href="@{/admin/articles/new}">+ New article</a>
+        <div class="actions" th:unless="${deleteMode}">
+            <a class="button outline" th:href="@{/admin/articles/delete}">Delete articles</a>
+            <a class="button outline" th:href="@{/admin/categories/delete}">Delete categories</a>
+            <a class="button" th:href="@{/admin/articles/new}">+ New article</a>
+            <a class="button" th:href="@{/admin/categories/new}">+ New category</a>
+        </div>
+        <a th:if="${deleteMode}" class="button outline" th:href="@{/admin/articles}">Back to articles</a>
     </div>
     <p class="success" role="status" th:if="${message != null}" th:text="${message}"></p>
     <div class="table-wrap">
@@ -24,7 +31,7 @@
                     <td><a th:replace="~{fragments :: tag(${item.category})}"></a></td>
                     <td th:text="${item.dateLabel()}"></td>
                     <td>
-                        <a th:href="@{/admin/articles/{id}/edit(id=${item.id})}">Edit</a>
+                        <a th:unless="${deleteMode}" th:href="@{/admin/articles/{id}/edit(id=${item.id})}">Edit</a>
                         <a class="remove" th:href="@{/admin/articles/{id}/delete(id=${item.id})}">Delete</a>
                     </td>
                 </tr>

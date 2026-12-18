@@ -22,6 +22,16 @@ public class AdminCategoryController {
 
     @GetMapping
     public String list(Model model) {
+        return categoryList(model, false);
+    }
+
+    @GetMapping("/delete")
+    public String deleteList(Model model) {
+        return categoryList(model, true);
+    }
+
+    private String categoryList(Model model, boolean deleteMode) {
+        model.addAttribute("deleteMode", deleteMode);
         model.addAttribute("categories", categories.all());
         return "admin/categories";
     }

@@ -1,6 +1,7 @@
 package com.bit235huhao.wikiapp.service;
 
 import com.bit235huhao.wikiapp.model.Article;
+import com.bit235huhao.wikiapp.model.Category;
 import com.bit235huhao.wikiapp.repository.ArticleRepository;
 import java.util.List;
 import java.util.Locale;
@@ -37,13 +38,23 @@ public class ArticleService {
     }
 
     public List<Article> search(String query) {
+        return filter(all(), query);
+    }
+
+    public List<Article> searchByCategory(Category category, String query) {
+        // The controller has already loaded this category for the page heading.
+        return filter(articles.findByCategory(category.id()), query);
+    }
+
+    private List<Article> filter(List<Article> candidates, String query) {
         if (query == null || query.isBlank()) {
-            return all();
+            return candidates;
         }
         String term = query.strip().toLowerCase(Locale.ROOT);
-        return all().stream()
+        return candidates.stream()
                 .filter(article -> article.title().toLowerCase(Locale.ROOT).contains(term)
-                        || article.content().toLowerCase(Locale.ROOT).contains(term))
+                        || article.content().toLowerCase(Locale.ROOT).contains(term)
+                        || article.category().name().toLowerCase(Locale.ROOT).contains(term))
                 .toList();
     }
 

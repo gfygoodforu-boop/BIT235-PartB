@@ -31,6 +31,16 @@ public class AdminArticleController {
 
     @GetMapping("/articles")
     public String list(Model model) {
+        return articleList(model, false);
+    }
+
+    @GetMapping("/articles/delete")
+    public String deleteList(Model model) {
+        return articleList(model, true);
+    }
+
+    private String articleList(Model model, boolean deleteMode) {
+        model.addAttribute("deleteMode", deleteMode);
         model.addAttribute("articles", articles.all());
         return "admin/articles";
     }

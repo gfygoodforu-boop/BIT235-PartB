@@ -6,7 +6,7 @@
 <main class="wrap narrow">
     <div class="line heading">
         <a th:href="@{/articles}">← All articles</a>
-        <a th:if="${session.loggedInUser != null}" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit article</a>
+        <a th:if="${session.account != null and session.account.admin}" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit article</a>
     </div>
     <article class="paper reading">
         <a th:replace="~{fragments :: tag(${article.category})}"></a>

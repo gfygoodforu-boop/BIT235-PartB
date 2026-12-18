@@ -1,5 +1,6 @@
 package com.bit235huhao.wikiapp.controller;
 
+import com.bit235huhao.wikiapp.model.Category;
 import com.bit235huhao.wikiapp.service.ArticleService;
 import com.bit235huhao.wikiapp.service.CategoryService;
 import org.springframework.stereotype.Controller;
@@ -20,7 +21,7 @@ public class HomeController {
         this.categories = categories;
     }
 
-    @GetMapping("/")
+    @GetMapping({"/", "/home"})
     public String home(Model model) {
         model.addAttribute("articles", articles.recent(6));
         return "home";
@@ -28,9 +29,9 @@ public class HomeController {
 
     @GetMapping("/articles")
     public String listArticles(@RequestParam(defaultValue = "") String q, Model model) {
-        // Return the search term too, so the field keeps its value on the results page.
         model.addAttribute("q", q.strip());
-        model.addAttribute("articles", articles.search(q.strip()));
+        model.addAttribute("categories", categories.all());
+        model.addAttribute("articles", articles.search(q));
         return "articles";
     }
 
@@ -47,10 +48,14 @@ public class HomeController {
     }
 
     @GetMapping("/categories/{id}")
-    public String readCategory(@PathVariable long id, Model model) {
+    public String readCategory(@PathVariable long id, @RequestParam(defaultValue = "") String q,
+                               Model model) {
         // Loading the category first distinguishes a missing category from an empty one.
-        model.addAttribute("category", categories.get(id));
-        model.addAttribute("articles", articles.byCategory(id));
+        Category category = categories.get(id);
+        model.addAttribute("category", category);
+        model.addAttribute("q", q.strip());
+        model.addAttribute("categories", categories.all());
+        model.addAttribute("articles", articles.searchByCategory(category, q));
         return "category";
     }
 }

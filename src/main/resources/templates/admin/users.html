@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Manage accounts')}"></head>
+<body>
+<header th:replace="~{fragments :: header('users')}"></header>
+<main class="wrap">
+    <nav th:replace="~{fragments :: manage('users')}"></nav>
+    <div class="line heading">
+        <div>
+            <p class="eyebrow">Admin console</p>
+            <h1>Manage accounts</h1>
+        </div>
+        <a class="button" th:href="@{/admin/register}">+ Add Admin</a>
+    </div>
+    <p class="success" role="status" th:if="${message != null}" th:text="${message}"></p>
+
+    <section class="accounts" th:each="group : ${groups}" th:with="members=${group.value}">
+        <h2 th:text="${group.key}"></h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Username</th><th>Role</th><th>Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="member : ${members}">
+                    <th scope="row" th:text="${member.username}"></th>
+                    <td><span class="tag" th:attr="data-colour=${member.admin ? 2 : 0}"
+                              th:text="${member.admin ? 'Admin' : 'User'}"></span></td>
+                    <td>
+                        <span th:if="${member.id == session.account.id}">Current account</span>
+                        <span th:if="${member.id != session.account.id and member.username == '1'}">Protected</span>
+                        <a th:if="${member.id != session.account.id and member.username != '1'}" class="remove"
+                           th:href="@{/admin/users/{id}/delete(id=${member.id})}">Delete</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="empty" th:if="${members.isEmpty()}">No accounts in this group.</p>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

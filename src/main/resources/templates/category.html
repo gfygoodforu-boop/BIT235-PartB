@@ -5,11 +5,15 @@
 <header th:replace="~{fragments :: header('categories')}"></header>
 <main class="wrap">
     <a class="back" th:href="@{/categories}">← All categories</a>
-    <div class="heading">
-        <p class="eyebrow">Category</p>
-        <h1 th:text="${category.name}"></h1>
-        <p th:text="|${articles.size()} ${articles.size() == 1 ? 'article' : 'articles'} in this category|"></p>
+    <div class="line heading">
+        <div>
+            <p class="eyebrow">Category</p>
+            <h1 th:text="|Articles in ${category.name}|"></h1>
+            <p th:text="|${category.articleCount} ${category.articleCount == 1 ? 'article' : 'articles'} in this category|"></p>
+        </div>
+        <form th:replace="~{fragments :: search(${q})}"></form>
     </div>
+    <div th:replace="~{articles :: filters}"></div>
     <section th:replace="~{fragments :: cards}"></section>
 </main>
 <footer th:replace="~{fragments :: footer}"></footer>

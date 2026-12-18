@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Log in')}"></head>
+<head th:replace="~{fragments :: head('Sign in')}"></head>
 <body>
-<header th:replace="~{fragments :: header('admin')}"></header>
+<header th:replace="~{fragments :: header('login')}"></header>
 <main class="wrap center">
     <div class="sign-in">
         <div class="illustration"><img th:src="@{/images/desk.svg}" width="420" height="250" alt=""></div>
         <form class="paper fields" th:action="@{/login}" method="post">
             <input th:replace="~{fragments :: token}">
             <p class="eyebrow">Codeleaf Wiki</p>
-            <h1>Admin login</h1>
-            <p>Sign in to manage articles and categories.</p>
+            <h1>Sign in</h1>
+            <p>Use your user or administrator account.</p>
+            <p class="success" role="status" th:if="${message != null}" th:text="${message}"></p>
             <p th:replace="~{fragments :: warning}"></p>
             <label for="username">Username</label>
-            <input id="username" name="username" th:value="${username}" required maxlength="50" autocomplete="username" data-nonblank>
+            <input id="username" name="username" th:value="${username}" required maxlength="30" autocomplete="username" data-nonblank>
             <label for="password">Password</label>
             <input type="password" id="password" name="password" required maxlength="72" autocomplete="current-password" data-nonblank>
-            <button>Log in</button>
+            <button>Sign in</button>
+            <p class="switch">New to Codeleaf? <a th:href="@{/register}">Register</a></p>
         </form>
     </div>
 </main>

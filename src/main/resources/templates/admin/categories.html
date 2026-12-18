@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Manage categories')}"></head>
+<head th:replace="~{fragments :: head(${deleteMode ? 'Delete categories' : 'Manage categories'})}"></head>
 <body>
 <header th:replace="~{fragments :: header('admin')}"></header>
 <main class="wrap">
@@ -8,9 +8,14 @@
     <div class="line heading">
         <div>
             <p class="eyebrow">Admin console</p>
-            <h1>Manage categories</h1>
+            <h1 th:text="${deleteMode ? 'Delete categories' : 'Manage categories'}"></h1>
+            <p th:if="${deleteMode}">Move all articles out of a category before deleting it.</p>
         </div>
-        <a class="button" th:href="@{/admin/categories/new}">+ New category</a>
+        <div class="actions" th:unless="${deleteMode}">
+            <a class="button outline" th:href="@{/admin/categories/delete}">Delete categories</a>
+            <a class="button" th:href="@{/admin/categories/new}">+ New category</a>
+        </div>
+        <a th:if="${deleteMode}" class="button outline" th:href="@{/admin/categories}">Back to categories</a>
     </div>
     <p class="success" role="status" th:if="${message != null}" th:text="${message}"></p>
     <div class="table-wrap">
@@ -23,7 +28,7 @@
                     <th scope="row"><a th:href="@{/categories/{id}(id=${item.id})}" th:text="${item.name}"></a></th>
                     <td th:text="${item.articleCount}"></td>
                     <td>
-                        <a th:href="@{/admin/categories/{id}/edit(id=${item.id})}">Edit</a>
+                        <a th:unless="${deleteMode}" th:href="@{/admin/categories/{id}/edit(id=${item.id})}">Edit</a>
                         <a class="remove" th:href="@{/admin/categories/{id}/delete(id=${item.id})}">Delete</a>
                     </td>
                 </tr>
